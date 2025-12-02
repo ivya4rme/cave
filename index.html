@@ -1,0 +1,1741 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dark Cave Catalogue - Windows 98 Edition</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'MS Sans Serif', 'Microsoft Sans Serif', Arial, sans-serif;
+        }
+
+        body {
+            background-color: #008080;
+            background-image: url('https://i.giphy.com/media/v1.Y2lkPTc5MGI3NjExNWJycGc1d3JxMncxZmo3azVkOHB2ZG56ZjJpZGJqYzJvcmQ1aWs5NCZlcD12MV9pbnRlcm5hbF9naWZfYnlfaWQmY3Q9Zw/1CrHkXdEOagOU5vsSb/giphy.gif');
+            background-size: cover;
+            background-position: center;
+            background-attachment: fixed;
+            image-rendering: pixelated;
+            position: relative;
+            min-height: 100vh;
+            overflow-x: hidden;
+        }
+
+        body::before {
+            content: '';
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.4);
+            z-index: -1;
+        }
+
+        .tribal-left, .tribal-right {
+            position: fixed;
+            top: 0;
+            width: 150px;
+            height: 100%;
+            z-index: 1;
+            opacity: 0.6;
+            pointer-events: none;
+            image-rendering: pixelated;
+        }
+
+        .tribal-left {
+            left: 0;
+            background: url('') left center repeat-y;
+            background-size: contain;
+        }
+
+        .tribal-right {
+            right: 0;
+            background: url('') right center repeat-y;
+            background-size: contain;
+            transform: scaleX(-1);
+        }
+
+        .container {
+            max-width: 1000px;
+            margin: 20px auto;
+            padding: 10px;
+            position: relative;
+            z-index: 2;
+        }
+
+        .window {
+            background-color: #c0c0c0;
+            border: 2px solid;
+            border-color: #dfdfdf #404040 #404040 #dfdfdf;
+            margin-bottom: 20px;
+            box-shadow: 4px 4px 10px rgba(0, 0, 0, 0.3);
+        }
+
+        .window-header {
+            background: linear-gradient(90deg, #000080, #1084d0);
+            color: white;
+            padding: 4px 8px;
+            font-weight: bold;
+            font-size: 13px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-bottom: 2px solid #404040;
+            height: 24px;
+        }
+
+        .window-title {
+            flex-grow: 1;
+            font-family: 'MS Sans Serif', sans-serif;
+            letter-spacing: 0.5px;
+        }
+
+        .window-controls {
+            display: flex;
+            gap: 2px;
+        }
+
+        .window-btn {
+            width: 18px;
+            height: 16px;
+            background-color: #c0c0c0;
+            border: 2px solid;
+            border-color: #dfdfdf #404040 #404040 #dfdfdf;
+            font-size: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            user-select: none;
+        }
+
+        .window-btn:active {
+            border-color: #404040 #dfdfdf #dfdfdf #404040;
+        }
+
+        .window-content {
+            padding: 15px;
+            background-color: #c0c0c0;
+        }
+
+        .title-window .window-content {
+            text-align: center;
+            padding: 20px;
+        }
+
+        h1 {
+            color: #000080;
+            font-size: 32px;
+            margin-bottom: 10px;
+            text-shadow: 2px 2px 0px #808080;
+            font-weight: bold;
+            letter-spacing: 1px;
+        }
+
+        .subtitle {
+            color: #404040;
+            font-size: 14px;
+            margin-bottom: 15px;
+        }
+
+        .filters-window .window-content {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            padding: 12px;
+        }
+
+        .filter-btn {
+            background-color: #c0c0c0;
+            border: 2px solid;
+            border-color: #dfdfdf #404040 #404040 #dfdfdf;
+            padding: 4px 12px;
+            font-size: 12px;
+            cursor: pointer;
+            min-width: 80px;
+            text-align: center;
+            color: #000;
+            font-weight: bold;
+        }
+
+        .filter-btn:hover {
+            background-color: #d4d0c8;
+        }
+
+        .filter-btn:active {
+            border-color: #404040 #dfdfdf #dfdfdf #404040;
+        }
+
+        .filter-btn.active {
+            background-color: #000080;
+            color: white;
+            border-color: #404040 #dfdfdf #dfdfdf #404040;
+        }
+
+        .bands-container {
+            max-height: 500px;
+            overflow-y: auto;
+            background-color: white;
+            border: 2px inset #c0c0c0;
+            padding: 2px;
+        }
+
+        .band-list {
+            list-style: none;
+        }
+
+        .band-item {
+            padding: 10px;
+            border-bottom: 1px dotted #808080;
+            background-color: white;
+            cursor: pointer;
+            transition: background-color 0.1s;
+        }
+
+        .band-item:hover {
+            background-color: #000080;
+            color: white;
+        }
+
+        .band-item:hover .band-name a {
+            color: white;
+        }
+
+        .band-item.active {
+            background-color: #000080 !important; 
+            color: black !important; 
+        }
+
+        .band-item.active:hover {
+            background-color: #000080 !important; 
+        }
+
+        .band-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .band-name {
+            font-weight: bold;
+            font-size: 14px;
+        }
+
+        .band-name a {
+            color: #000080;
+            text-decoration: none;
+        }
+
+        .band-item.active .band-name a {
+            color: white !important; 
+        }
+
+        .band-name a:hover {
+            text-decoration: underline;
+        }
+
+        .genre {
+            font-size: 11px;
+            color: #808080;
+            background-color: #e0e0e0;
+            padding: 2px 6px;
+            border-radius: 2px;
+        }
+
+        .band-item.active .genre {
+            color: #c0c0c0;
+            background-color: #404040;
+        }
+
+        .band-item:hover .genre {
+            color: #c0c0c0;
+            background-color: #404040;
+        }
+
+        .band-description {
+            display: none;
+            margin-top: 10px;
+            padding: 10px;
+            background-color: #c0c0c0;  
+            border: 1px solid #808080;
+            font-size: 12px;
+            line-height: 1.4;
+        }
+
+        .band-item.active .band-description {
+            display: block;
+        }
+
+        .bands-container::-webkit-scrollbar {
+            width: 16px;
+        }
+
+        .bands-container::-webkit-scrollbar-track {
+            background: #c0c0c0;
+            border: 2px inset #c0c0c0;
+        }
+
+        .bands-container::-webkit-scrollbar-thumb {
+            background: #c0c0c0;
+            border: 2px solid;
+            border-color: #dfdfdf #404040 #404040 #dfdfdf;
+        }
+
+        .bands-container::-webkit-scrollbar-thumb:hover {
+            background: #d4d0c8;
+        }
+
+        #cat-window {
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            width: 300px;
+            z-index: 1000;
+            display: none;
+            animation: catAppear 0.5s ease-out;
+        }
+
+        @keyframes catAppear {
+            0% { transform: translateY(100px) scale(0.5); opacity: 0; }
+            100% { transform: translateY(0) scale(1); opacity: 1; }
+        }
+
+        .cat-content {
+            padding: 15px;
+            min-height: 100px;
+            background-color: white;
+            border: 2px inset #c0c0c0;
+            position: relative;
+        }
+
+        .cat-advice {
+            font-style: italic;
+            color: #000080;
+            font-size: 13px;
+            line-height: 1.4;
+        }
+
+        .cat-icon {
+            position: absolute;
+            bottom: 10px;
+            right: 10px;
+            width: 48px;
+            height: 48px;
+            image-rendering: pixelated;
+        }
+
+        footer {
+            margin-top: 20px;
+            text-align: center;
+            color: #404040;
+            font-size: 11px;
+        }
+
+        .hugs-gif {
+            width: 80px;
+            height: 80px;
+            image-rendering: pixelated;
+            margin: 10px auto;
+            display: block;
+            filter: grayscale(0.5);
+        }
+
+        .pixel-font {
+            font-family: 'MS Sans Serif', 'Microsoft Sans Serif', sans-serif;
+            image-rendering: pixelated;
+        }
+
+        .desktop-icons {
+            position: fixed;
+            left: 20px;
+            top: 60px;
+            z-index: 1;
+        }
+
+        .desktop-icon {
+            width: 80px;
+            margin-bottom: 20px;
+            text-align: center;
+            color: white;
+            text-shadow: 1px 1px 0 black;
+            font-size: 11px;
+            cursor: pointer;
+        }
+
+        .icon-img {
+            width: 32px;
+            height: 32px;
+            margin: 0 auto 5px;
+            background-color: #c0c0c0;
+            border: 2px solid;
+            border-color: #dfdfdf #404040 #404040 #dfdfdf;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 20px;
+            image-rendering: pixelated;
+        }
+
+        .taskbar {
+            position: fixed;
+            bottom: 0;
+            left: 0;
+            width: 100%;
+            height: 40px;
+            background-color: #c0c0c0;
+            border-top: 2px solid #dfdfdf;
+            z-index: 1001;
+            display: flex;
+            align-items: center;
+            padding: 0 10px;
+        }
+
+        .start-btn {
+            background-color: #c0c0c0;
+            border: 2px solid;
+            border-color: #dfdfdf #404040 #404040 #dfdfdf;
+            padding: 4px 12px;
+            font-weight: bold;
+            font-size: 12px;
+            display: flex;
+            align-items: center;
+            gap: 5px;
+        }
+
+        .start-btn:active {
+            border-color: #404040 #dfdfdf #dfdfdf #404040;
+        }
+
+        .clock {
+            margin-left: auto;
+            padding: 4px 10px;
+            background-color: #c0c0c0;
+            border: 2px inset #c0c0c0;
+            font-size: 11px;
+            color: #000;
+        }
+
+        @keyframes y2kGlow {
+            0%, 100% { text-shadow: 0 0 5px #00ffff; }
+            50% { text-shadow: 0 0 10px #ff00ff, 0 0 20px #ff00ff; }
+        }
+
+        .y2k-title {
+            animation: y2kGlow 3s infinite;
+        }
+
+        @media (max-width: 1200px) {
+            .tribal-left, .tribal-right {
+                width: 100px;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .tribal-left, .tribal-right {
+                display: none;
+            }
+            
+            .container {
+                margin: 10px;
+                padding: 5px;
+            }
+            
+            #cat-window {
+                width: 250px;
+                right: 10px;
+                bottom: 50px;
+            }
+            
+            .desktop-icons {
+                display: none;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="desktop-icons">
+        <div class="desktop-icon" onclick="showWindow('main')">
+            <div class="icon-img">🎵</div>
+            Dark Cave
+        </div>
+        <div class="desktop-icon" onclick="showWindow('cat')">
+            <div class="icon-img">🐱</div>
+            Cat's Advice
+        </div>
+    </div>
+
+    <div class="taskbar">
+        <button class="start-btn" onclick="showWindow('main')">
+            <span>★</span> Start
+        </button>
+        <div class="clock" id="clock">00:00</div>
+    </div>
+
+    <div class="container">
+        <div class="window title-window">
+            <div class="window-header">
+                <div class="window-title">✦ Dark Cave Catalogue ✦</div>
+                <div class="window-controls">
+                    <div class="window-btn" onclick="minimizeWindow(this)">—</div>
+                    <div class="window-btn" onclick="closeWindow(this)">✕</div>
+                </div>
+            </div>
+            <div class="window-content">
+                <h1 class="y2k-title">Dark Cave Catalogue</h1>
+                <div class="subtitle">@ivyafterme</div>
+                <div style="font-size: 11px; color: #404040; margin-top: 10px;">
+                    A modest collection of my favourite music.
+                </div>
+            </div>
+        </div>
+
+        <div class="window filters-window">
+            <div class="window-header">
+                <div class="window-title">Genre Filters</div>
+                <div class="window-controls">
+                    <div class="window-btn" onclick="minimizeWindow(this)">—</div>
+                    <div class="window-btn" onclick="closeWindow(this)">✕</div>
+                </div>
+            </div>
+            <div class="window-content" id="filters">
+            </div>
+        </div>
+
+        <div class="window">
+            <div class="window-header">
+                <div class="window-title">Music Bands Catalogue</div>
+                <div class="window-controls">
+                    <div class="window-btn" onclick="minimizeWindow(this)">—</div>
+                    <div class="window-btn" onclick="closeWindow(this)">✕</div>
+                </div>
+            </div>
+            <div class="window-content">
+                <div class="bands-container">
+                    <ul class="band-list" id="bandList">
+                    </ul>
+                </div>
+            </div>
+        </div>
+
+        <footer>
+            <div class="window">
+                <div class="window-content">
+                    <p>⋆⭒˚｡⋆ aesthetic collection ⋆⭒˚｡⋆</p>
+                    <p style="font-size: 10px; margin-top: 5px; color: #808080;">
+                        @ivyafterme / Windows 98 • Made with nostalgic love
+                    </p>
+                    <img src="https://media1.giphy.com/media/v1.Y2lkPTc5MGI3NjExNXpjenVxaDF3Mm5oazMwaXRudmtpMnF1NXN6NjJ6c244d3ZtNzFtNyZlcD12MV9pbnRlcm5hbF9naWZfYnlfaWQmY3Q9cw/fqVw9qL9KIw78alzuv/giphy.gif" 
+                         alt="Sending hugs" class="hugs-gif">
+                </div>
+            </div>
+        </footer>
+    </div>
+
+    <div class="window" id="cat-window">
+        <div class="window-header">
+            <div class="window-title">Cat's Advice.exe</div>
+            <div class="window-controls">
+                <div class="window-btn" onclick="minimizeWindow(this)">—</div>
+                <div class="window-btn" onclick="document.getElementById('cat-window').style.display='none'">✕</div>
+            </div>
+        </div>
+        <div class="cat-content">
+            <div class="cat-advice" id="cat-advice-text">
+                Загрузка совета...
+            </div>
+            <img src="https://i.pinimg.com/736x/35/ff/52/35ff52cd5e6d353ced57e307c0e2d546.jpg" 
+                 alt="Pixel Cat" class="cat-icon">
+        </div>
+    </div>
+
+    <script>
+        const bands = [
+            {
+                name: "2heaven",
+                link: "https://youtu.be/Ix4vmANYrrY?si=Ry9WBCzFxG0NeXV2",
+                genre: "experimental electronic",
+                description: "Экспериментальный электронный проект с элементами дрим-попа и лоу-фай эстетики."
+            },
+            {
+                name: "2muchachos",
+                link: "https://youtu.be/vsBxcOrCyUE?si=kNlFs5ZuZbE2DpS2",
+                genre: "ambient, folktronic, lo-fi",
+                description: "Атмосферный проект, сочетающий фолк-электронику с эмбиентными звуковыми ландшафтами."
+            },
+            {
+                name: "39 Clocks",
+                link: "https://youtu.be/EVkQ0SKlDLE?si=kFe5buWdO0USrLhN",
+                genre: "post-punk, new wave, psychodelic",
+                description: "Немецкий пост-панк дуэт, один из пионеров психоделического минимализма в новой волне."
+            },
+            {
+                name: "6000000000 себя",
+                link: "https://youtu.be/HQrtvQDvVKg?si=2zZdRglL4YI0qppH",
+                genre: "emo",
+                description: "Русскоязычный эмо проект с глубоко личными текстами и меланхоличным звучанием."
+            },
+            {
+                name: "7Nightz",
+                link: "https://youtu.be/5FCu3Pnc1qY?si=8yw_tQ4ZlXtbV-3b",
+                genre: "experimental, electronic, hexd",
+                description: "Экспериментальный проект на стыке электроники и альтернативного рока."
+            },
+            {
+                name: "Aäkon Këëtrëh",
+                link: "https://youtu.be/vE5ih3ufPzk?si=st0Fev5r-kVnyF1F",
+                genre: "DSBM, dark ambient, black ambient",
+                description: "Французский DSBM проект с плотными атмосферными слоями и депрессивными текстами."
+            },
+            {
+                name: "Ache:Emelie",
+                link: "https://youtu.be/xHlSxa_Quug?si=sWP3s7iEg_MZmsLs",
+                genre: "screamo, emo violence, experimental",
+                description: "Агрессивный скримо с элементами экспериментального хардкора и эмо-вайоленс."
+            },
+            {
+                name: "Ahura",
+                link: "https://youtu.be/PFkgieeyTds?si=qfxJBnoewoIKorRX",
+                genre: "sufi, persian",
+                description: "Проект, вдохновленный суфийской духовной музыкой и персидскими традициями."
+            },
+            {
+                name: "Aindulmedir",
+                link: "https://youtu.be/2lS_Y-aNJwk?si=YoOaQelwGeLt0HuC",
+                genre: "dark ambient, dungeon synth",
+                description: "Данеон-синт проект с атмосферой зимних фэнтези-ландшафтов и средневековья."
+            },
+            {
+                name: "Akutagawa",
+                link: "https://youtu.be/4NF1RlnN_FU?si=xDVhRX9AfoJXzuNK",
+                genre: "post-rock, japan, emocore",
+                description: "Японский эмо-кор проект с элементами пост-рока и инди-эстетики."
+            },
+            {
+                name: "Algae Bloom",
+                link: "https://youtu.be/uq1FlSaDSJc?si=KFF7lYIGpQBQfb1T",
+                genre: "screamo, emo, skramz",
+                description: "Скримо коллектив с меланхоличными мелодиями и эмоциональными текстами."
+            },
+            {
+                name: "Alps Cru",
+                link: "https://youtu.be/8cXTxLeFbXg?si=u9fJOPsHZDwc81yx",
+                genre: "underground hip-hop, rap",
+                description: "Андеграундный хип-хоп из Бруклина с сырым, атмосферным продакшеном."
+            },
+            {
+                name: "Apati",
+                link: "https://youtu.be/8zkOoksK-cs?si=gDF1N5vrBGQaLNTV",
+                genre: "DSBM, depressive rock, black metal",
+                description: "Шведский DSBM с депрессивными текстами о саморазрушении и экзистенциальной боли."
+            },
+            {
+                name: "Apokrymna",
+                link: "https://youtu.be/dIa4kp8uSmg?si=1qwG3L1n18vwhAoJ",
+                genre: "dungeon synth, dark ambient",
+                description: "Олдскульный данеон-синт с атмосферой средневековья и мистики."
+            },
+            {
+                name: "Ariel Pink",
+                link: "https://youtu.be/du9GzEhg4rU?si=ATYBWfJ59AuMAzR0",
+                genre: "psychodelic, lo-fi, experimental",
+                description: "Экспериментальный лоу-фай поп с психоделическими и ностальгическими элементами."
+            },
+            {
+                name: "Arroyo Seco",
+                link: "https://youtu.be/QXHROSWRvcA?si=c463FEz48X_rMn7F",
+                genre: "screamo, emo, post-hardcore",
+                description: "Скримо с элементами пост-хардкора и эмоционально заряженными текстами."
+            },
+            {
+                name: "Art Fact",
+                link: "https://www.youtube.com/watch?v=Fn0dO5GSCPE&list=PLECjspCES8yvcbL_kMIdWblgLR2hQlsSf",
+                genre: "minimal synth, synthpop, new wave",
+                description: "Шведский минимал-синт проект с холодными, механистичными мелодиями."
+            },
+            {
+                name: "Asmodi Bizarr",
+                link: "https://youtu.be/G9SqIeXzRiM?si=WVxXvfebmUVmjRS_",
+                genre: "post-punk, deathrock, gothic rock",
+                description: "Немецкий пост-панк с готик-рок элементами и мрачной эстетикой."
+            },
+            {
+                name: "Atari Teenage Riot",
+                link: "https://www.youtube.com/watch?v=3ZMaZnaidlI&list=PLQvL6GLJiX90KW43eEWO5_BuQEP5z6NZz",
+                genre: "digital hardcore, industrial",
+                description: "Пионеры диджитал хардкора, сочетающие панк-энергию с электроникой."
+            },
+            {
+                name: "Bauhaus",
+                link: "https://youtu.be/5lVxjr6BH1I?si=gWmtwWRZugwyb-U9",
+                genre: "post-punk, gothic rock, new wave",
+                description: "Легендарные основатели готик-рока и пост-панка с театральным звучанием."
+            },
+            {
+                name: "Beyond Melancholy",
+                link: "https://youtu.be/LPCDnHVnwMU?si=tqET914G7ckynH4C",
+                genre: "DSBM, black metal",
+                description: "Депрессивный блэк-метал с минималистичным подходом и суицидальной тематикой."
+            },
+            {
+                name: "BLACK KRAY + SICKBOYRARI",
+                link: "https://www.youtube.com/watch?v=90unQV6hHW8&list=PLGhQW6kD06o8dJIlNK3nO0Po6VuIGGX7O",
+                genre: "cloud rap, trap, hip hop",
+                description: "Клауд-рэп и трэп с готической эстетикой и экспериментальным звучанием."
+            },
+            {
+                name: "Bleed",
+                link: "https://youtu.be/n_0_wijfCoY?si=8VPmo3vMk7gWQ-te",
+                genre: "emo, hardcore, alternative metal",
+                description: "Эмо с элементами ню-метала и альтернативного хардкора."
+            },
+            {
+                name: "Bowery Electric",
+                link: "https://www.youtube.com/watch?v=2FkVzFM9h-E&list=PL9r9Avw4GyGAuiiuFoZxd9kNaBgUjNn55",
+                genre: "post-rock, shoegaze, trip-hop",
+                description: "Трип-хоп и шугейз с эмбиентными атмосферами и гипнотическими ритмами."
+            },
+            {
+                name: "Breakwater",
+                link: "https://youtu.be/wxsNrIIUf_U?si=XcIFmBDXkquqgXGD",
+                genre: "emo, screamo",
+                description: ""
+            },             
+            {
+                name: "C00ltube",
+                link: "https://www.youtube.com/watch?v=kcyjoYWYPdk&list=PLUf4fdoprjTUKamFx6kEAM7AT7cQztch1",
+                genre: "",
+                description: ""
+            }, 
+            {
+                name: "C3NTELL4",
+                link: "https://www.youtube.com/watch?v=gUAg3vZlKTM&list=PLmAXlTpsW9dbIFzSXF4lqC-2VHkSgOPpn&index=1",
+                genre: "sextrance, breakcore, rave, hardstyle",
+                description: ""
+            }, 
+            {
+                name: "Cartier God",
+                link: "https://youtu.be/EDRt5C7sQOo?si=4pGL9EQE6-nR-eiT",
+                genre: "cloud rap, trap, experimental hip hop",
+                description: ""
+            }, 
+            {
+                name: "Castagna",
+                link: "https://youtu.be/ZaJ_kBX_8bY?si=bPwJiM6_XS52Def1",
+                genre: "emo, old school emo, punk, italian",
+                description: ""
+            }, 
+            {
+                name: "Chernoburkv",
+                link: "https://youtu.be/jZ92j-ABZQY?si=Hfbp7uFEz369U3DX",
+                genre: "electronic, witch house",
+                description: "Русский витч-хаус с мрачной атмосферой и оккультной эстетикой."
+            },
+            {
+                name: "Cocteau Twins",
+                link: "https://youtu.be/LCaNDUcqHlQ?si=C32DEdLEzN86LAYe",
+                genre: "post-punk, shoegaze, dream pop",
+                description: "Иконы дрим-попа с неземными вокализами и эфирным звучанием."
+            },
+            {
+                name: "Coldreams",
+                link: "https://youtu.be/WljEFnkcAfY?si=hv66jsH6vhlp2TIe",
+                genre: "post-punk, coldwave, new wave",
+                description: ""
+            }, 
+            {
+                name: "Color Cord",
+                link: "https://youtu.be/k_r85bkr3U0?si=jwRHIFCoQkZuXclo",
+                genre: "emo, screamo, post-hardcore",
+                description: ""
+            }, 
+            {
+                name: "Cruyff In The Bedroom",
+                link: "https://youtu.be/ed1HS4275fw?si=ex72VZastQMTgMDT",
+                genre: "shoegaze, dream pop, japanese",
+                description: ""
+            },
+            {
+                name: "Curseweb",
+                link: "https://www.youtube.com/watch?v=zigg-l_RIe0",
+                genre: "electronic, hexd, surge",
+                description: ""
+            },
+            {
+                name: "Current 93",
+                link: "https://youtu.be/eRrAJpjjTjs?si=-ep2pSypj_CUAYcx",
+                genre: "neofolk, apocalyptic folk, experimental",
+                description: "Культовый неофолк проект с апокалиптическими темами и экспериментальным подходом."
+            },
+            {
+                name: "Current Joys",
+                link: "https://youtu.be/5XtjPMdPN1o?si=EgqIRm4GULuCSAYF",
+                genre: "indie, indie rock, dream pop, lo-fi",
+                description: ""
+            },
+            {
+                name: "cyberhippie",
+                link: "https://youtu.be/VEb_fr0Ocf0?si=ZYl--xETkO15EAMt",
+                genre: "indie, experimental, abstract, neofolk",
+                description: ""
+            },
+            {
+                name: "Dead Ghosts",
+                link: "https://youtu.be/qT4V_uvK7-A?si=cND9tfaBOKOIneRf",
+                genre: "garage rock, lo-fi, canadian",
+                description: ""
+            },
+            {
+                name: "Dean Blunt",
+                link: "https://youtu.be/71440F93Etw?si=VB4HI-97c3joUBan",
+                genre: "experimental, lo-fi, avant-garde",
+                description: ""
+            },
+            {
+                name: "De Ambassade",
+                link: "https://youtu.be/1KU2v-Z1m4A?si=Ig_Ivr2B7kXompHv",
+                genre: "coldwave, electronic, synthpop",
+                description: ""
+            },
+            {
+                name: "Deftones",
+                link: "https://youtu.be/EQose8uGj5o?si=Zanp9EYGD-sV6ymS",
+                genre: "nu metal, alternative metal",
+                description: "Альтернативный метал с атмосферным звучанием и эмоциональной глубиной."
+            },
+            {
+                name: "Depeche Mode",
+                link: "https://youtu.be/hg-cKc0ija0?si=7lNdRbGIVy21xFy3",
+                genre: "electronic, new wave, synth pop",
+                description: "Иконы синт-попа и новой волны с мрачным, меланхоличным звучанием."
+            },
+            {
+                name: "Depressive Silence",
+                link: "https://youtu.be/OxgVmpAk538?si=XGcAowLcdFCwaDdl",
+                genre: "dungeon synth, dark ambient, atmospheric dark ambient",
+                description: "Музыкальный проект в жанре данджен-синт с элементами дарк-эмбиента и атмосферного эмбиента."
+            },
+            {
+                name: "Dernière Volonté",
+                link: "https://www.youtube.com/watch?v=adsv08qEi9A&list=PLKjTQsFvx9EZw9JdEwmw9hjEf7GIg3QbU&index=2",
+                genre: "neofolk, martial industrial, synth pop, neoclassical",
+                description: "Неофолк-проект с влиянием маршиал-индастриала, синти-попа и неоклассики."
+            },
+            {
+                name: "Dinosaur Jr.",
+                link: "https://youtu.be/9-tkwY2aDkA?si=_qXxYTUQUBBoBCtg",
+                genre: "alternative rock, grunge, indie",
+                description: "Влиятельная альтернативная рок-группа, один из пионеров грайнджа и инди-рока."
+            },
+            {
+                name: "Ebony Tears",
+                link: "https://www.youtube.com/watch?v=3dn1c_MsPtk&list=PLtcvoByvRYsNfU59eMyWMzpt_NwRwUaGY",
+                genre: "melodical death metal, thrash metal, swedish",
+                description: "Шведская группа, играющая мелодичный дэт-метал с элементами трэш-метала."
+            },
+            {
+                name: "echelons",
+                link: "https://www.youtube.com/watch?v=HSABBmWJOw8&list=PLQFTsF7_19z1UfxL04ROiX43XPv-V02m2",
+                genre: "screamo, emo violence, austria",
+                description: "Австрийская скримо/эмо-вайоленс группа."
+            },
+            {
+                name: "Eldritch Ansiette",
+                link: "https://www.youtube.com/watch?v=8ACIXovHBqM&list=PL5P5MVG90zGV4kfaYqdVeML6BKg_Y88fF",
+                genre: "emo, midwest emo, indie",
+                description: "Эмо-проект в стиле мидвест-эмо и инди."
+            },
+            {
+                name: "Elusin",
+                link: "https://youtu.be/mQW6MJMY5_Q?si=nli5VoaD7pA3a2sd",
+                genre: "witch house, cloud rap, dream pop",
+                description: "Проект на стыке witch house, cloud rap и дрим-попа."
+            },
+            {
+                name: "Emil Bulls",
+                link: "https://www.youtube.com/watch?v=VV2-vIJ3DUc&list=PL8LTUkBUXgrJ3fmF7JVN9AQTIWOZsIEEl",
+                genre: "nu metal, alternative",
+                description: "Ню метал/альтернативная метал-группа."
+            },
+            {
+                name: "emoslut666",
+                link: "https://youtu.be/sedSstPE1lI?si=7WRiyBC_a4UgeqsY",
+                genre: "witch house, electronic, russian",
+                description: "Российский электронный проект в жанре witch house."
+            },
+            {
+                name: "End Of Green",
+                link: "https://youtu.be/NasDJRAfI6U?si=xJpouhgrnZ1iY0V-",
+                genre: "gothic metal, gothic rock",
+                description: "Готик-метал/готик-рок группа."
+            },
+            {
+                name: "Evanora:Unlimited",
+                link: "https://youtu.be/_27sqxOk83E?si=owr3yAbvhGiERGuo",
+                genre: "digital hardcore, synth punk, electronic",
+                description: "Электронный проект в жанрах digital hardcore и synth punk."
+            },
+            {
+                name: "Fabrizio Paterlini",
+                link: "https://youtu.be/9hTnyGutDhI?si=8CE6A8Ai2xWmGQ87",
+                genre: "piano, classical, ambient",
+                description: "Пианист и композитор, играющий минималистичную классику и эмбиент."
+            },
+            {
+                name: "Far Apart",
+                link: "https://www.youtube.com/watch?v=9126HcRO4Bs&list=OLAK5uy_k1f4RCQLebvipE0xihnzWFPLFdXUwGVzM&index=1",
+                genre: "emo, 90s emo, post-hardcore, midwest emo",
+                description: "Эмо-группа в стиле 90-х эмо, пост-хардкора и мидвест-эмо."
+            },
+            {
+                name: "Fjara",
+                link: "https://youtu.be/StPpxhFpejk?si=KYgySaFnL1zLdv6n",
+                genre: "dark folk, russian",
+                description: "Российский дарк-фолк проект."
+            },
+            {
+                name: "Forgotten Pathways",
+                link: "https://youtu.be/tzZS3Pl-oKg?si=72kPFBF8koh-A2fz",
+                genre: "dungeon synth, ambient, medieval ambient",
+                description: "Данджен-синт и эмбиент проект с медиевальной атмосферой."
+            },
+            {
+                name: "Ghost Mountain",
+                link: "https://www.youtube.com/watch?v=VYGTiVfEpbE&list=PLB3WRymLj5xP5phfYaNiu7Ohx0gsYOC6Q",
+                genre: "witch house, experimental, emo rap, horrorcore",
+                description: "Экспериментальный проект на стыке witch house, эмо-рэпа и хорроркора."
+            },
+            {
+                name: "Grauzone",
+                link: "https://youtu.be/ohMaHPN8WdU?si=v9v7ScZwm9C9Xb1M",
+                genre: "new wave, post-rock",
+                description: "Новая волна и пост-рок группа."
+            },
+            {
+                name: "Gray",
+                link: "https://youtu.be/cLCAX547Y18?si=4c1l-sy_Obw5O9iw",
+                genre: "experimental",
+                description: "April 29th, 1979, Jean-Michel Basquiat and Michael Holman met for the first time at 'The Canal Zone party', and decided to start a band together."
+            },
+            {
+                name: "Grift",
+                link: "https://youtu.be/-NyS55MlJQs?si=miAwrUYvUvMP8Fxa",
+                genre: "black metal, atmospheric black metal, swedish",
+                description: "Шведская блэк-метал группа с атмосферным звучанием."
+            },
+            {
+                name: "Hate Forest",
+                link: "https://www.youtube.com/watch?v=mqU_6MPGvFc&list=PLKWG8rpexjfSQhQhx5T2rBdlOkGIqZ4lC",
+                genre: "black metal, ambient black metal, dsbm",
+                description: "Украинская блэк-метал группа, играющая в стилях эмбиент-блэк и depressive suicidal black metal."
+            },
+            {
+                name: "Headplate",
+                link: "https://www.youtube.com/watch?v=ct2DX355rE8&list=PLXqRHeEAgKcUUeO8Sph6kQ7bpeMsh7HMl",
+                genre: "nu metal, rapcore, alternative metal",
+                description: "Ню метал/рэпкор группа."
+            },
+            {
+                name: "Hiroshi Yoshimura",
+                link: "https://youtu.be/Z3m7HXeiHpg?si=Ak_V1nIQLbH7aAU7",
+                genre: "ambient, electronic, new age, experimental, japanese",
+                description: "Влиятельный японский композитор эмбиент и нью-эйдж музыки."
+            },
+            {
+                name: "Hole Dweller",
+                link: "https://www.youtube.com/watch?v=O5lkD1vGfas&list=PLNt6Q-tjAujUHHS7-sXvcob7qMYi1MeN4",
+                genre: "dungeon synth, ambient",
+                description: "Данджен-синт и эмбиент проект."
+            },
+            {
+                name: "Ian Howgood",
+                link: "https://www.youtube.com/watch?v=iC2_xXrGxfU&list=OLAK5uy_kLl_Vh3vi2DSn0AP9CIm_JbnJtkyhNyvo",
+                genre: "ambient, drone, folktronica, experimental",
+                description: "Экспериментальный музыкант, работающий в жанрах эмбиент, дрон и фолктроника."
+            },
+            {
+                name: "Item Caligo",
+                link: "https://www.youtube.com/watch?v=lrHwFsgLCzA&list=PLSBYfyLFV5VGRVWH8a2FWwFH0HGTfwEza",
+                genre: "dark ambient, experimental, neoclassical",
+                description: "Экспериментальный проект в жанре дарк-эмбиент с неоклассическими элементами."
+            },
+            {
+                name: "Joe Hisaishi",
+                link: "https://youtu.be/eKC3_9gRrOI?si=khKJIDQdiDmmCK9K",
+                genre: "instrumental, classical, japanese",
+                description: "Знаменитый японский композитор, автор саундтреков к фильмам Хаяо Миядзаки."
+            },
+            {
+                name: "Jonatan leandoer96",
+                link: "https://www.youtube.com/watch?v=cqYimqOO4sA&list=PLv7YDXZlH6iq8ZR9ijMU1U98_fbEuz8HO",
+                genre: "avantgarde, experimental, electronic, indie pop",
+                description: "Авангардный экспериментальный проект, совмещающий электронику и инди-поп."
+            },
+            {
+                name: "July Skies",
+                link: "https://youtu.be/lfoc53cVYzc?si=qdxNIeeGs8eRpLa6",
+                genre: "post-rock, ambient, shoegaze",
+                description: "Пост-рок проект с элементами эмбиента и шугейза."
+            },
+            {
+                name: "Käärmekristus",
+                link: "https://youtu.be/HXQ8mzgvoTY?si=3S47A_vA_6ZBFckM",
+                genre: "black metal, underground black metal, finnish",
+                description: "Финская андеграунд блэк-метал группа."
+            },
+            {
+                name: "Kedr Livanskiy",
+                link: "https://youtu.be/lMtdQAIGyOY?si=_hY0myg1O1xnYJyZ",
+                genre: "electronic, techno, lo-fi, ambient, russian",
+                description: "Российская электронная музыкант, работающая в жанрах техно, лоу-фай и эмбиент."
+            },
+            {
+                name: "Knapsack",
+                link: "https://www.youtube.com/watch?v=BihXcSYu0j8&list=OLAK5uy_m9KhyHYCng-jRPoTNptItxwjqV6cIzWnA",
+                genre: "emo, midwest emo, indie rock, punk",
+                description: "Эмо-группа в стиле мидвест-эмо, инди-рока и панка."
+            },
+            {
+                name: "Kuronuma",
+                link: "https://youtu.be/GvpV9fKGi1s?si=Mg5LoRG_B0Db_-8o",
+                genre: "screamo, shoegaze, post-hardcore, japan",
+                description: "Японская скримо-группа с элементами шугейза и пост-хардкора."
+            },
+            {
+                name: "Kyuss",
+                link: "https://youtu.be/dq8YcRi7DD4?si=DhBVc3VYmptHx0E-",
+                genre: "stoner rock, desert rock, stoner metal",
+                description: "Культовая стоунер-рок группа, основоположники desert rock."
+            },
+            {
+                name: "Lebensessenz",
+                link: "https://youtu.be/SAxgGeWF3KI?si=SofZeijNvFb0SHKJ",
+                genre: "neoclassical, piano, dark ambient",
+                description: "Неоклассический проект с элементами дарк-эмбиента и фортепианной музыки."
+            },
+            {
+                name: "Looted Temple",
+                link: "https://youtu.be/pS598ZOUkvo?si=Fk5xAKozSOo0QHxh",
+                genre: "разные жанры",
+                description: "Музыкальный проект."
+            },
+            {
+                name: "Lost Trail",
+                link: "https://youtu.be/jdAbEfWQx-Q?si=SxBaizId4NlhRvzW",
+                genre: "experimental, avant garde",
+                description: "Экспериментальный авангардный проект."
+            },
+            {
+                name: "Love, Claire",
+                link: "https://youtu.be/nNY2gFVY3gA?si=Slh-wvr6ZdC-nAhM",
+                genre: "post-rock, midwest emo, slowcore",
+                description: "Проект на стыке пост-рока, мидвест-эмо и слоукора."
+            },
+            {
+                name: "Lowlife",
+                link: "https://www.youtube.com/watch?v=P8U-AfOQ2F8&list=PLrCnpFAsNkxaF-QevxG48R5lOJEUUo1QZ",
+                genre: "post-punk, shoegaze, dream pop, new wave",
+                description: "Пост-панк группа с элементами шугейза, дрим-попа и новой волны."
+            },
+            {
+                name: "Lust For Youth",
+                link: "https://youtu.be/J_aGikS0DEk?si=6snuo6u2Lsmq0d17",
+                genre: "synthpop, lo-fi, electronic, cold wave",
+                description: "Синтипоп проект с лоу-фай эстетикой и элементами холодной волны."
+            },
+            {
+                name: "The Cleaners From Venus",
+                link: "https://youtu.be/1Bw0RIQoLGo?si=ryG7-AFV3v8xJAGW",
+                genre: "pop, lo-fi, british",
+                description: "Британский поп-музыкант с лоу-фай эстетикой."
+            },
+            {
+                name: "MASS OF THE FERMENTING DREGS",
+                link: "https://youtu.be/JK_hBk2f01k?si=kndx9_H5P4xR4Vxg",
+                genre: "shoegaze, alternative, indie, j-rock",
+                description: "Японская шугейз/альтернативная рок-группа."
+            },
+            {
+                name: "Men At Work",
+                link: "https://www.youtube.com/watch?v=Lc1Ll-euRSg&list=PLLkVMiSEs5fslGjVlOkkK4j7qfOg8Ode3",
+                genre: "new wave, rock, pop, australian",
+                description: "Австралийская нью-вейв поп-рок группа."
+            },
+            {
+                name: "Miquèla",
+                link: "https://youtu.be/sncdH1G6_LQ?si=j3BzNdryxWTihdVs",
+                genre: "folk, jazz",
+                description: "It is a little known album from 1978 that mixes acid folk, Braziliana, French Jazz and world music."
+            },
+            {
+                name: "Modest Mouse",
+                link: "https://youtu.be/UwzrqAUw9JM?si=BLEZTik5IFbYV3uX",
+                genre: "indie rock, alternative",
+                description: "Влиятельная инди-рок/альтернативная группа."
+            },
+            {
+                name: "Money",
+                link: "https://youtu.be/G5NyBGgceWc?si=GBKAJfp_Z0xD1moX",
+                genre: "shoegaze, heavy pop, alternative",
+                description: "Шугейз группа с элементами хэви-попа."
+            },
+            {
+                name: "moreru",
+                link: "https://youtu.be/fUEU47JYmUM?si=qe4ZDBO2z7T3BY9i",
+                genre: "noise core, screamo, grind core",
+                description: "Нойзкор/скримо/грайндкор проект."
+            },
+            {
+                name: "Mosaic",
+                link: "https://youtu.be/voql2K4lN0Y?si=jaPU7Rjd1I0FcBR1",
+                genre: "black metal, folk, atmospheric black metal",
+                description: "Блэк-метал группа с фолк-элементами и атмосферным звучанием."
+            },
+            {
+                name: "Mourning Beloveth",
+                link: "https://youtu.be/W5iVWXmfZy0?si=arOC5t_YPkdpDlf9",
+                genre: "doom metal, death metal",
+                description: "Дум/дэт-метал группа."
+            },
+            {
+                name: "Nacht Plank",
+                link: "https://youtu.be/BSpfeTx2mts?si=F1MA2pldnW9PUrV3",
+                genre: "ambient, glitch, electronic",
+                description: "Эмбиент/глитч электронный проект."
+            },
+            {
+                name: "Namatjira",
+                link: "https://youtu.be/jH-gLq6bM_k?si=6eXYkkKWIFFrGmex",
+                genre: "screamo, post-rock, russian",
+                description: "Российская скримо группа с элементами пост-рока."
+            },
+            {
+                name: "Nation",
+                link: "https://youtu.be/5p4-pydzZHg?si=3HhzUdhq4HshnIjk",
+                genre: "electronic, power metal, synthpop",
+                description: "Электронный проект с элементами пауэр-метала и синтипопа."
+            },
+            {
+                name: "Navia",
+                link: "https://youtu.be/iL-U9GpVKcQ?si=GcAsle4g77hblWL8",
+                genre: "dark ambient",
+                description: "Дарк-эмбиент проект."
+            },
+            {
+                name: "Nearr",
+                link: "https://www.youtube.com/watch?v=lP2MgPj7OHA&list=OLAK5uy_mdDPbgfrn8SenNNEnEHzuLSbxpstaXapo",
+                genre: "experimental, dream pop, indie",
+                description: "Экспериментальный проект в жанре дрим-поп и инди."
+            },
+            {
+                name: "Nest",
+                link: "https://www.youtube.com/watch?v=60qNAoIV4UY&list=PLfjKTYTZxAzAUVelXk_aSGVWSFnfhKs5n&index=2",
+                genre: "ambient, neofolk, dark folk",
+                description: "Эмбиент/неофолк проект с элементами дарк-фолка."
+            },
+            {
+                name: "Nevasca",
+                link: "https://www.youtube.com/watch?v=pPlu8sr6dNI&list=OLAK5uy_lDdpepHhtHUuqogGjI4kvCMzzJfSyoC7c",
+                genre: "emo, midwest emo, russian",
+                description: "Российская эмо-группа в стиле мидвест-эмо."
+            },
+            {
+                name: "New Order",
+                link: "https://youtu.be/9-NFosnfd2c?si=0GfRxh_cUS9-kC-w",
+                genre: "new wave, post-punk, synthpop",
+                description: "Культовая нью-вейв/пост-панк группа, пионеры синтипопа."
+            },
+            {
+                name: "ONDA ANDAR",
+                link: "https://www.youtube.com/watch?v=Zrq71nOI3C4&list=PL6bDQYgwfh0WMPEmhEz_tsoGZzrfDRsZj",
+                genre: "разные жанры",
+                description: "Музыкальный проект."
+            },
+            {
+                name: "Optimus Prime",
+                link: "https://youtu.be/fEp90JoZ8fQ?si=XuJ0UdXkSAkjb2FR",
+                genre: "screamo, emocore, hardcore, russian",
+                description: "Российская скримо/эмо-хардкор группа."
+            },
+            {
+                name: "Olympisk Løft",
+                link: "https://youtu.be/90ciYJmIhIA?si=ELLR2yA7xCBVnLRN",
+                genre: "ambient, electronic, noise, industrial",
+                description: "Эмбиент/нойз проект с элементами индастриала."
+            },
+            {
+                name: "Paw Grabowski",
+                link: "https://youtu.be/0T97XpdSguU?si=udC3bXo6nVb1Lb9k",
+                genre: "ambient, electronic, post-industrial",
+                description: "Эмбиент/пост-индастриал проект."
+            },
+            {
+                name: "Perikrama",
+                link: "https://youtu.be/pvsmJtA6j7Y?si=6g4QnEjavOAYsSPL",
+                genre: "ambient",
+                description: ""
+            },
+            {
+                name: "Placebo",
+                link: "https://www.youtube.com/watch?v=KFnvkypksPI&list=PLD4A8sYoLfVdMDtm24ubnfFO8gGSX6WzN",
+                genre: "alternative rock, indie, british",
+                description: "Британская альтернативная рок-группа."
+            },
+            {
+                name: "Plastic Tree",
+                link: "https://youtu.be/mIcc-TIMpMI?si=Xc0VRYQRBBG3RIVa",
+                genre: "alternative rock, j-rock, visual kei",
+                description: "Японская альтернативная рок-группа в стиле visual kei."
+            },
+            {
+                name: "Primus",
+                link: "https://youtu.be/953PkxFNiko?si=cdIvtGWFMnOthlYz",
+                genre: "alternative rock, funk metal",
+                description: "Альтернативная рок-группа с элементами фанк-метала."
+            },
+            {
+                name: "The Prodigy",
+                link: "https://youtu.be/mbcVm8iepQE?si=fjej051ZsP8xkVLA",
+                genre: "electronic, techno, industrial",
+                description: "Культовая электронная группа, пионеры брейкбита и бигбита."
+            },
+            {
+                name: "Revolutionary Army of the Ingant Jesus",
+                link: "https://youtu.be/vP7iXGe1Ax0?si=nrRr7cihbluhfcDq",
+                genre: "neofolk, dark folk",
+                description: "Неофолк/дарк-фолк проект."
+            },
+            {
+                name: "Rimmy Grasa",
+                link: "https://youtu.be/EWBjYdgC8_E?si=BsjDifvzbx4dfxN9",
+                genre: "emo, emocore, post-rock",
+                description: "Эмо/эмо-хардкор проект с элементами пост-рока."
+            },
+            {
+                name: "Sadisfied",
+                link: "https://youtu.be/jGuqDUx7PaY?si=xB9SpplFRFgwSBQC",
+                genre: "emo, midwest emo",
+                description: "Эмо-проект в стиле мидвест-эмо."
+            },
+            {
+                name: "SALEM",
+                link: "https://youtu.be/XMPsMEtsgXo?si=sv9YGENhvIIK_NJ6",
+                genre: "witch house, electronic, shoegaze, experimental",
+                description: "Культовая witch house группа, оказавшая влияние на жанр."
+            },
+            {
+                name: "Saetia",
+                link: "https://www.youtube.com/watch?v=rG8TyGJFejU&list=PL29UEeJwb_L4TnNRriwGKOaGfkeZnWf3O",
+                genre: "screamo, emo violence, hardcore",
+                description: "Влиятельная скримо/эмо-вайоленс группа."
+            },
+            {
+                name: "Saosin",
+                link: "https://www.youtube.com/watch?v=MKEQjxeD8d4&list=PLdNFFEU8lzY896EKxxK025nMSXxTAiHKw",
+                genre: "post-hardcore, emo core, screamo",
+                description: "Пост-хардкор/эмо-группа со скримо-вокалом."
+            },
+            {
+                name: "Samuel Organ",
+                link: "https://www.youtube.com/watch?v=ZxqL-CnXKdg&list=OLAK5uy_krVcjdbTtyida8yHIYQrUeU5OAZuB6It4&index=1",
+                genre: "ambient, electronic",
+                description: "Эмбиент/электронный проект."
+            },
+            {
+                name: "Saya / Sayako",
+                link: "https://youtu.be/pEONXck8zsw?si=cYd-p3b_xxDAnds-",
+                genre: "cloud rap, sigilcore",
+                description: "Cloud rap проект в эстетике sigilcore."
+            },
+            {
+                name: "Sematary",
+                link: "https://youtu.be/XcAYLsC4ukE?si=P55N0w3ZbEu8MlkN",
+                genre: "trap, witch house, emo rap, horrorcore",
+                description: "Эмо-рэп проект с элементами trap, witch house и хорроркора."
+            },
+            {
+                name: "septemberisttheonlytimeidontthinkofyou",
+                link: "https://youtu.be/PEBXYnm6D04?si=4onCQmJdEFyBcQ2H",
+                genre: "emo, screamo, post-hardcore",
+                description: "Эмо/скримо проект с элементами пост-хардкора."
+            },
+            {
+                name: "ssaliva",
+                link: "https://youtu.be/kwsBhqkaD1I?si=VdOpzpEHOkJs_iJw",
+                genre: "ambient, psychodelic, chillwave, lo-fi, electronic",
+                description: "Психоделический эмбиент/чиллвейв проект с лоу-фай эстетикой."
+            },
+            {
+                name: "Strawberry Switchblade",
+                link: "https://www.youtube.com/watch?v=S7ZNn8VrnBI&list=OLAK5uy_lwbnctr3wilk4odHJpaEuFecTLVHbB_Eg",
+                genre: "new wave, post-punk, synthpop",
+                description: "Нью-вейв/пост-панк группа с элементами синти-попа."
+            },
+            {
+                name: "Summoning",
+                link: "https://www.youtube.com/watch?v=E5a7JMlKhng&list=OLAK5uy_mjElvo8NtBr9ZtlNezMLXz0nI7m8Io8NI",
+                genre: "black metal, atmospheric black metal",
+                description: "Культовая атмосферная блэк-метал группа, вдохновленная творчеством Толкина."
+            },
+            {
+                name: "Sun Kil Moon",
+                link: "https://youtu.be/3qFWp_j9JQI?si=YjFWGVgS-tpzQKmM",
+                genre: "folk, indie rock, experimental",
+                description: "Фолк/инди-рок проект с экспериментальным подходом."
+            },
+            {
+                name: "Sunny Day Real Estate",
+                link: "https://www.youtube.com/watch?v=gAotWVmVRS4&list=OLAK5uy_knTlYxI2IA2GvfTS03EGLAp2jac-0j3C4",
+                genre: "emo, alternative, indie rock",
+                description: "Культовая эмо-группа, оказавшая влияние на жанр."
+            },
+            {
+                name: "Summer of Haze",
+                link: "https://youtu.be/lv6dukOmHW0?si=4tqJyrW2zjanoHUY",
+                genre: "witch house",
+                description: "Witch house проект."
+            },
+            {
+                name: "Suuri-Pieksä",
+                link: "https://www.youtube.com/watch?v=3PD7U-prxqs&list=OLAK5uy_kYQ4KeIpBTfSALyQKWJ9fv05Rcl1Sx0BI",
+                genre: "ambient, minimal synth",
+                description: "Эмбиент/минимал-синт проект."
+            },
+            {
+                name: "The Appleseed Cast",
+                link: "https://www.youtube.com/watch?v=d8MYmdm2qWE&list=OLAK5uy_m9Lfthr4B5Jofyvpe8CsvcQ0X37lqFkm8",
+                genre: "emo, post-rock, alternative",
+                description: "Эмо-группа с элементами пост-рока и альтернативы."
+            },
+            {
+                name: "The Evpatoria Report",
+                link: "https://www.youtube.com/watch?v=QOdp7iJ-LYI&list=OLAK5uy_mm9PAA4Lm6TE1VqZKoEp2z34MAAlSYz2k",
+                genre: "post rock, experimental, instrumental",
+                description: "Инструментальный пост-рок проект с экспериментальным звучанием."
+            },
+            {
+                name: "The Growlers",
+                link: "https://www.youtube.com/watch?v=ol5DQxCQUxs&list=PLs6jR2XGxcH8XbG9V6q__ZqtTZ_7CvTIC",
+                genre: "psychodelic rock, lo-fi, garage rock",
+                description: "Психоделическая рок-группа с элементами лоу-фай и гаражного рока."
+            },
+            {
+                name: "The Pine",
+                link: "https://www.youtube.com/watch?v=iP-LSypDUEw&list=PLwV_s8k7IN6Vlt-5Tn8I1hYBrkeruKJ-R",
+                genre: "emo, post-hardcore, screamo",
+                description: "Эмо/пост-хардкор группа со скримо-вокалом."
+            },
+            {
+                name: "The Smiths",
+                link: "https://youtu.be/3r-qDvD3F3c?si=nzZWHxhcx_EWm1lp",
+                genre: "post-punk, indie, alternative",
+                description: "Культовая пост-панк/инди группа, оказавшая огромное влияние на музыку."
+            },
+            {
+                name: "The Sound",
+                link: "https://youtu.be/pBsVRVbXJ3g?si=LwvlxAWo90wy-oWX",
+                genre: "post-punk, new wave, indie",
+                description: "Пост-панк/нью-вейв группа."
+            },
+            {
+                name: "Thursday",
+                link: "https://youtu.be/8-cepZ6K7mY?si=h0xmSzZChEv4pZ0T",
+                genre: "post-hardcore, emo, screamo",
+                description: "Влиятельная пост-хардкор/эмо группа со скримо-элементами."
+            },
+            {
+                name: "Title Fight",
+                link: "https://www.youtube.com/watch?v=Pi8WQM5Fimk&list=OLAK5uy_nDl_lPlrQARqjiivx2L-wqb2pBrBekiBg&index=10",
+                genre: "melodic hardcore, pop punk, post-hardcore",
+                description: "Мелодик-хардкор/поп-панк группа с элементами пост-хардкора."
+            },
+            {
+                name: "Tom Rosenthal",
+                link: "https://www.youtube.com/watch?v=Jofq1Fvrm9s&list=OLAK5uy_lfCi-oRkxn_o5PICtKQ_fgEUz7vpksS9Q",
+                genre: "folk, indie, british",
+                description: "Британский фолк/инди-музыкант."
+            },
+            {
+                name: "Tonstartssbandht",
+                link: "https://www.youtube.com/watch?v=UAxf9ezY1Dk&list=PLhfOiPUX4XK2vg12XLSNoZzTCAnlAkLoU&index=7",
+                genre: "experimental, lo-fi, psychodelic, noise pop",
+                description: "Экспериментальный лоу-фай проект с психоделическими и нойз-поп элементами."
+            },
+            {
+                name: "Tool",
+                link: "https://youtu.be/rDrhI1GUnNg?si=d2rimv3MjnCLCvt_",
+                genre: "progressive metal, alternative",
+                description: "Культовая прогрессив-метал/альтернативная группа."
+            },
+            {
+                name: "To Overflow Evidence",
+                link: "https://youtu.be/6s4qR3gwSJA?si=lok-Yjui-IwnG_3S",
+                genre: "screamo, emo, post-rock, japan",
+                description: "Скримо/эмо проект с элементами пост-рока."
+            },
+            {
+                name: "Train Breaks Down",
+                link: "https://www.youtube.com/watch?v=AFpZbNPbOls&list=PLGzv60ElaraVFFAAE1N0DATKxTTZmK6bf",
+                genre: "screamo, emo, post-hardcore",
+                description: "Скримо/эмо группа с элементами пост-хардкора."
+            },
+            {
+                name: "TTNG",
+                link: "https://www.youtube.com/watch?v=A3YnNiA0tWM&list=OLAK5uy_nyy86BlFggUX73NmV0IUOxErBJCRJWzJs",
+                genre: "emo, post-rock, midwest emo",
+                description: "Эмо-группа с элементами пост-рока и мидвест-эмо."
+            },
+            {
+                name: "Turquoise Days",
+                link: "https://www.youtube.com/watch?v=22UQs63r7d4&list=OLAK5uy_mb4rC8vFNjORaKwyl6N6qBo9XJju4UJks",
+                genre: "minimal synth, minimal wave, synthpop",
+                description: "Минимал-синт/минимал-вейв проект с элементами синтипопа."
+            },
+            {
+                name: "Ushko",
+                link: "https://youtu.be/sD_a81nWzuo?si=6pHz3_G1zAl4j4HK",
+                genre: "trance, techno, russian",
+                description: "Российский транс/техно проект."
+            },
+            {
+                name: "Varg²™",
+                link: "https://youtu.be/fCmcyNzpVo4?si=3CQb9U2UqkUsNvx8",
+                genre: "techno, ambient, experimental",
+                description: "Экспериментальный техно/эмбиент проект."
+            },
+            {
+                name: "Visions In Clouds",
+                link: "https://youtu.be/qfb5PYCo_A4?si=mOJdu6nnr98D21sa",
+                genre: "post-punk, new wave, indie",
+                description: "Пост-панк/нью-вейв инди проект."
+            },
+            {
+                name: "WhiteArmor",
+                link: "https://www.youtube.com/watch?v=S09873ijbtA&list=OLAK5uy_nXXzfdvKuoyAtsMqfXhkjm600a9xL1iBU&index=2",
+                genre: "ambient, cloud rap, new age",
+                description: "Эмбиент/cloud rap проект с элементами нью-эйдж."
+            },
+            {
+                name: "Yabujin",
+                link: "https://youtu.be/c0s6jVJtMy0?si=Wnjh2Foco_FhV3rw",
+                genre: "electronic, hexd, cloud rap",
+                description: "Электронный проект в эстетике hexd и cloud rap."
+            },
+            {
+                name: "You'll Never Get to Heaven",
+                link: "https://youtu.be/xXD3N-TxrvM?si=pstOUYFp0Pi4Y9Qf",
+                genre: "dream pop, ambient, lo-fi, electronic",
+                description: "Дрим-поп/эмбиент проект с лоу-фай эстетикой."
+            },
+            {
+                name: "Аквариум",
+                link: "https://youtu.be/ak0l_3alF98?si=jfUOosiBZCAo8STl",
+                genre: "rock, indie, russian",
+                description: "Культовая советская и российская рок-группа."
+            },
+            {
+                name: "Александр Непомнящий",
+                link: "https://youtu.be/h1Ru0CJIsqE?si=ubnLMUJ0Eom0dqgq",
+                genre: "acoustic, bard, russian",
+                description: "Российский автор-исполнитель, бард."
+            },
+            {
+                name: "Веня Д'ркин",
+                link: "https://youtu.be/yoalSYtVRpM?si=f3NJaMQOtwQ_DKDb",
+                genre: "acoustic, bard, russian",
+                description: "Культовый российский автор-исполнитель, поэт и музыкант."
+            },
+            {
+                name: "Вечерняя Школа",
+                link: "https://youtu.be/LSfu87Pj53c?si=lsAJebrjPPKvNhk8",
+                genre: "post-pink, new wave, russian",
+                description: "Российский пост-панк/нью-вейв проект."
+            },
+            {
+                name: "Водополье",
+                link: "https://youtu.be/5UvwtS_INzI?si=DUnnt5o1Ezlt-ODi",
+                genre: "ambient, folk",
+                description: "Эмбиент/фолк проект."
+            },
+            {
+                name: "Воронмрак",
+                link: "https://youtu.be/UjwOUhorVnk?si=9er6nFH0sdPDWHRj",
+                genre: "dungeon synth, dark ambient, neofolk, russian",
+                description: "Российский данджен-синт проект с элементами дарк-эмбиента и неофолка."
+            },
+            {
+                name: "Гидрофобия",
+                link: "https://www.youtube.com/watch?v=Xp-yS8eLIx0&list=OLAK5uy_mCq4LiEgxlwMDbCkyQ4GKBvHFRqiKtNDc&index=2",
+                genre: "emocore, screamo, alternative, post-hardcore, russian",
+                description: "Российская эмо-хардкор/скримо группа с элементами альтернативы и пост-хардкора."
+            },
+            {
+                name: "Депутат Балтики",
+                link: "https://www.youtube.com/watch?v=TXqUJ4ts7YQ&list=PLvO3FFdBAUtP-ZfrU4fbX910PgUq8jLRH",
+                genre: "acoustic, post-punk, rock, psychodelic, russian",
+                description: "Российский акустический/пост-панк проект с психоделическими элементами."
+            },
+            {
+                name: "Дельфин / Дубовый Гаайъ",
+                link: "https://youtu.be/hQWeM3VOpIA?si=ynsglpzkENRg7j0s",
+                genre: "alternative, experimental, electronic, russian",
+                description: "Влиятельный российский альтернативный и экспериментальный музыкант."
+            },
+            {
+                name: "Комитет Охраны Тепла",
+                link: "https://youtu.be/Goi4X8Bw8Z4?si=Chqet455VOyLEYB3",
+                genre: "dark reggae, russian",
+                description: "Российский дарк-регги проект."
+            },
+            {
+                name: "Максим Котомцев",
+                link: "https://youtu.be/reNRnADRjFM?si=EDfdrQI2IuxZCfF9",
+                genre: "post-punk, folk, psychodelic, russian",
+                description: "Российский пост-панк/фолк музыкант с психоделическими элементами."
+            },
+            {
+                name: "Навий День",
+                link: "https://youtu.be/O-N8gxTNmzY?si=VmCZWEBflzR-nhgT",
+                genre: "dark ambient",
+                description: "Российский дарк-эмбиент проект."
+            },
+            {
+                name: "Палисад",
+                link: "https://www.youtube.com/watch?v=G2N65bdSy7w&list=OLAK5uy_koJRYUuGwEmaeOK5cFARaklVY4dWCCDy4",
+                genre: "emo, midwest emo, russian",
+                description: "Российская эмо-группа в стиле мидвест-эмо."
+            },
+            {
+                name: "Потунабубен",
+                link: "https://www.youtube.com/watch?v=TzgwjK30DLA&list=OLAK5uy_lwYgb7n6y_yhSWixU7WRBuwnY702d9e34",
+                genre: "acoustic, rock, Ижевск",
+                description: "Акустический рок-проект из Ижевска."
+            },
+            {
+                name: "Рабо́р",
+                link: "https://www.youtube.com/watch?v=st7KIafId9Q&list=OLAK5uy_l2btmbjsBxsJqzSbOInMnk6WWMZz6cMdc",
+                genre: "folk, neofolk, dark folk, ambient, russian",
+                description: "Российский фолк/неофолк проект с элементами дарк-фолка и эмбиента."
+            },
+            {
+                name: "Старуха Мха",
+                link: "https://youtu.be/Xww-bX461eM?si=w7EYLhvnxw-RAul_",
+                genre: "dark ambient, drone ambient, noise, russian",
+                description: "Российский дарк-эмбиент/дрон проект с элементами нойза."
+            },
+            {
+                name: "Тальник",
+                link: "https://youtu.be/HBZn8k7nbWQ?si=ROGd2F_Y2OXryZAP",
+                genre: "electronic, psychodelic, chillwave, russian",
+                description: "Российский электронный проект с психоделическими и чиллвейв элементами."
+            },
+            {
+                name: "Тёплая Трасса",
+                link: "https://www.youtube.com/watch?v=x5yDEKwxAR8&list=OLAK5uy_n3OJ0FBWPC3eJ_c7SeqqIhn_8cb7znuD8",
+                genre: "rock, punk, russian",
+                description: "Российская рок-панк группа."
+            },
+            {
+                name: "Урочище Можерь",
+                link: "https://www.youtube.com/watch?v=1NJGzx9A4f4&list=OLAK5uy_kvQo20cTsjZAlG7_x23XTNgWvWg7yApKc",
+                genre: "ambient, atmospheric black metal, dungeon synth",
+                description: "Российский эмбиент/атмосферный блэк-метал проект с элементами данджен-синта."
+            },
+            {
+                name: "Химера",
+                link: "https://www.youtube.com/watch?v=WaG9c2rvPEs&list=OLAK5uy_lWd1LIj7M7cVYLDrA4dFzASDmkLYmj3RY",
+                genre: "experimental, hardcore, avantgarde, russian",
+                description: "Российский экспериментальный хардкор/авангардный проект."
+            },
+            {
+                name: "Цукор Бiла Смерть",
+                link: "https://youtu.be/EV7VvNUDieA?si=DeITcDv89VG3yik8",
+                genre: "experimental, folk, avant-garde, gothic, ukrainian",
+                description: "Украинский экспериментальный фолк-проект с авангардными и готическими элементами."
+            },
+            {
+                name: "Элен",
+                link: "https://www.youtube.com/watch?v=vsq2ZFHIcYk&list=OLAK5uy_kWqWUJk9CyOvJT1xWuEslloGycRe9u-kc&index=6",
+                genre: "post-punk, new wave, indie, russian",
+                description: "Российский пост-панк/нью-вейв инди проект."
+            },
+        ];
+
+        const catAdvices = [
+            "Иногда нужно замедлиться, чтобы услышать музыку души.",
+            "Тьма — это не отсутствие света, а другая форма его существования.",
+            "Лучшие песни рождаются в тишине одиночества.",
+            "Не бойся своих демонов — они могут стать лучшими музыкантами.",
+            "Красота часто прячется в диссонансах и несовершенствах.",
+            "Настоящая глубина чувствуется только после заката.",
+            "Меланхолия — это не болезнь, а состояние повышенной чувствительности.",
+            "Иногда грусть звучит красивее любой радости.",
+            "В каждом аккорде скрыта целая вселенная чувств.",
+            "Музыка — это язык, на котором душа говорит с миром."
+        ];
+
+        const genres = [
+            "All", "Ambient", "Alternative", "Black Metal", 
+            "Emo/Screamo", "Experimental", "Electronic", 
+            "Folk", "Rap", "Post-punk", "Shoegaze", "Industrial"
+        ];
+
+        function minimizeWindow(btn) {
+            const window = btn.closest('.window');
+            window.style.display = 'none';
+        }
+
+        function closeWindow(btn) {
+            const window = btn.closest('.window');
+            window.style.display = 'none';
+        }
+
+        function showWindow(type) {
+            if (type === 'cat') {
+                const catWindow = document.getElementById('cat-window');
+                catWindow.style.display = 'block';
+                showRandomAdvice();
+            }
+        }
+
+        function showRandomAdvice() {
+            const randomAdvice = catAdvices[Math.floor(Math.random() * catAdvices.length)];
+            document.getElementById('cat-advice-text').textContent = randomAdvice;
+        }
+
+        function showCatPeriodically() {
+            setInterval(() => {
+                if (Math.random() > 0.3) { 
+                    const catWindow = document.getElementById('cat-window');
+                    catWindow.style.display = 'block';
+                    showRandomAdvice();
+                    
+                    setTimeout(() => {
+                        catWindow.style.display = 'none';
+                    }, 15000);
+                }
+            }, 30000); 
+        }
+
+        function initFilters() {
+            const filtersContainer = document.getElementById('filters');
+            genres.forEach(genre => {
+                const btn = document.createElement('button');
+                btn.className = 'filter-btn';
+                if (genre === 'All') btn.classList.add('active');
+                btn.textContent = genre;
+                btn.setAttribute('data-genre', genre.toLowerCase());
+                btn.onclick = function() {
+                    document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+                    this.classList.add('active');
+                    filterBands(this.getAttribute('data-genre'));
+                };
+                filtersContainer.appendChild(btn);
+            });
+        }
+
+        function filterBands(genre) {
+            if (genre === 'all') {
+                renderBands(bands);
+                return;
+            }
+
+            const filteredBands = bands.filter(band => {
+                const bandGenre = band.genre.toLowerCase();
+                
+                if (genre === 'emo/screamo') {
+                    return bandGenre.includes('emo') || bandGenre.includes('screamo');
+                } else {
+                    return bandGenre.includes(genre);
+                }
+            });
+            
+            renderBands(filteredBands);
+        }
+
+        function renderBands(bandsToRender = bands) {
+            const bandList = document.getElementById('bandList');
+            bandList.innerHTML = '';
+            
+            bandsToRender.forEach((band, index) => {
+                const li = document.createElement('li');
+                li.className = 'band-item';
+                li.setAttribute('data-index', index);
+                li.innerHTML = `
+                    <div class="band-header">
+                        <div class="band-name">
+                            ${band.link ? `<a href="${band.link}" target="_blank">${band.name}</a>` : `<span>${band.name}</span>`}
+                        </div>
+                        ${band.genre ? `<div class="genre">${band.genre}</div>` : ''}
+                    </div>
+                    <div class="band-description">
+                        <div class="description-content">
+                            ${band.description}
+                        </div>
+                    </div>
+                `;
+                
+                li.addEventListener('click', function(e) {
+                    if (e.target.tagName === 'A') {
+                        if (e.target.href !== '#') {
+                            window.open(e.target.href, '_blank');
+                        }
+                        return;
+                    }
+                    
+                    if (e.target.closest('.band-description')) {
+                        return;
+                    }
+                    
+                    if (this.classList.contains('active')) {
+                        this.classList.remove('active');
+                        return;
+                    }
+                    
+                    document.querySelectorAll('.band-item').forEach(item => {
+                        item.classList.remove('active');
+                    });
+                    
+                    this.classList.add('active');
+                });
+                
+                li.addEventListener('mouseenter', function() {
+                });
+                
+                bandList.appendChild(li);
+            });
+        }
+
+        function updateClock() {
+            const now = new Date();
+            const timeString = now.getHours().toString().padStart(2, '0') + ':' + 
+                             now.getMinutes().toString().padStart(2, '0');
+            document.getElementById('clock').textContent = timeString;
+        }
+
+        document.addEventListener('DOMContentLoaded', function() {
+            initFilters();
+            renderBands();
+            showCatPeriodically();
+            updateClock();
+            setInterval(updateClock, 60000);
+            
+            setTimeout(() => {
+                document.getElementById('cat-window').style.display = 'block';
+                showRandomAdvice();
+            }, 10000);
+            
+            document.addEventListener('click', function(e) {
+                if (!e.target.closest('.band-item') && !e.target.closest('.filter-btn')) {
+                    document.querySelectorAll('.band-item').forEach(item => {
+                        item.classList.remove('active');
+                    });
+                }
+            });
+        });
+    </script>
+</body>
+</html>
